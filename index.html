@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123c32"><title>Intercambio secreto</title>
+<style>
+:root{color-scheme:light;--ink:#19382d;--cream:#fff8e9;--green:#123c32;--red:#a43a40;--gold:#cfab6b}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% -10%,#347363 0%,#123c32 57%,#092820 100%);font-family:system-ui,-apple-system,sans-serif;color:var(--ink);padding:24px 16px;overflow-x:hidden}.wrap{width:min(100%,440px);text-align:center}.brand{color:#f9e3b3;font-size:.75rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin-bottom:20px}.card{position:relative;background:var(--cream);border:1px solid var(--gold);border-radius:30px;padding:34px 24px 28px;box-shadow:0 24px 65px #001a1580;overflow:hidden}.card:before,.card:after{content:"✦";position:absolute;color:var(--gold);font-size:32px;top:19px}.card:before{left:22px}.card:after{right:22px}.gift{font-size:72px;line-height:1.25;display:block;margin:2px auto 13px;filter:drop-shadow(0 6px 5px #ba783d30)}h1{font-family:Georgia,serif;font-size:clamp(2rem,9vw,3rem);line-height:1.05;margin:0 0 13px;letter-spacing:-.045em}p{line-height:1.5;color:#52665d;margin:0 0 24px}label{display:block;text-align:left;font-size:.87rem;font-weight:750;margin-bottom:8px}input{width:100%;font:600 1rem ui-monospace,SFMono-Regular,monospace;padding:16px 10px;text-align:center;letter-spacing:.035em;color:var(--ink);background:white;border:1.5px solid #c6cbbd;border-radius:13px;outline:none}input:focus{border-color:#37765f;box-shadow:0 0 0 4px #3177561c}button{width:100%;border:0;cursor:pointer;background:var(--red);color:white;font:750 1rem system-ui;padding:16px 12px;border-radius:13px;margin-top:12px;transition:transform .15s,background .15s}button:hover{background:#882e34}button:active{transform:scale(.98)}button:disabled{opacity:.65;cursor:wait}button.secondary{background:transparent;color:var(--ink);border:1px solid #c8cdbf}.error{color:#a72f37;margin:12px 0 0;font-size:.9rem;min-height:1.3em}.foot{margin:20px 0 0;color:#f9e3b3;font-size:.8rem}.name{font-family:Georgia,serif;font-size:clamp(2.7rem,12vw,4.5rem);line-height:1.13;color:var(--red);overflow-wrap:anywhere;margin:12px 0 20px}.tag{font-size:.77rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:#517363}.secret{background:#e8eddf;padding:15px;border-radius:14px;font-size:.91rem;margin:14px 0;color:#445c48}.sparkles{display:flex;justify-content:center;gap:15px;color:var(--gold);font-size:1.1rem;margin:18px 0 0}[hidden]{display:none!important}.reveal{animation:appear .45s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><main class="wrap"><div class="brand">Navidad · 2026</div><section class="card" aria-labelledby="title">
+<div id="entry"><span class="gift" aria-hidden="true">🎁</span><h1 id="title">Intercambio secreto</h1><p>Tu regalo empieza con una sorpresa. Introduce tu código personal para descubrir a quién te toca regalar.</p>
+<form id="form"><label for="code">Tu código secreto</label><input id="code" name="code" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" required><button id="submit" type="submit">Descubrir mi persona ✨</button><div id="error" class="error" role="status" aria-live="polite"></div></form>
+</div>
+<div id="result" hidden aria-live="polite"><span class="gift" aria-hidden="true">🎄</span><div class="tag">Tu persona secreta es</div><h2 class="name" id="name"></h2><p>¡Prepara un regalo con mucho cariño!</p><div class="secret">🤫 Guarda el secreto. No compartas tu código ni el resultado.</div><button class="secondary" id="back" type="button">Volver al inicio</button></div><div class="sparkles" aria-hidden="true">✦ ✧ ✦</div>
+</section><div class="foot">6 participantes · 6 regalos · Una sorpresa para cada quien</div></main>
+<script>
+'use strict';
+const records=["ehIGLQa/Ue6Y9GHxjeSoK1RBrqky3YFZSDEhcrnRDCYm72FnZz23+ujOGlz+WPORyu10fnNojRX1bWHCoqToW2/ntDaKMjM8ZIBPgzvkO9KxEHN+nErWpdL6tO8=","IbKhTBoqX5BKzaLliwNzM3JQ7QaVJiezjz3VRAeSTbEuZagoRfBGmxlXZ1dxi290Mm23FOFUPFlff8rpvRycpimfNsGkjhGtG6CLNsYsifNHLpvNQM2752f1YYM=","xEp95OvTaNrgNHoYKH7K2yhJI8tFckE4FJR9Db5k29S231tCNVW462ZRzEKdTFuoSJcU8nm7WIRpnJLuxEcacafh2E2R5mRrx2l8r/hDNTMu9UGjPMPkedmnb7w=","ytTEYETBIKv2BcBk5MlSXqz1aSo3UXGUmEdqWDf2g/TZlV0ftjjNs56E3Fg5QweN7pDjMzNX0P/VyMMovFc78LU6J4DrCJyPl7TTVhZnCoIt8URS3FLsvWOTXIE=","Eq+5oXtqXUBSIXB3QVlYGUtt7inkBHJJzY1WPk3fQRMZfxfHyBEXqmhryMfCwzKcszeKBRlkhqTAvu9wNWOYT7l4vNglPv0fUjAWz4wdkDiB37+eLq8+uPbf8U4=","dAlWQ1V6A3coGvrDqhMG/+ZGwRdoyDFcTzY1sLE2zGwsyi5L3/2AY0Hr3ARFOqPjDYk6bbo02hk79Y+EE6Fu8GajSDC3bkFpCkrly0biCkkt61LGs2cFlzNm4bY="];
+const form=document.getElementById('form'), input=document.getElementById('code'), submit=document.getElementById('submit'), error=document.getElementById('error'), entry=document.getElementById('entry'), result=document.getElementById('result'), name=document.getElementById('name');
+const normalize=s=>s.toUpperCase().replace(/[\s-]/g,'');
+async function reveal(code){
+ if(!/^[A-HJ-NP-Z2-9]{16}$/.test(code))return null;
+ const key=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode('intercambio-v1:'+code)),{name:'AES-GCM'},false,['decrypt']);
+ for(const record of records){
+  const bytes=Uint8Array.from(atob(record),c=>c.charCodeAt(0));
+  try{const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   return JSON.parse(new TextDecoder().decode(data)).recipient;
+  }catch{/* La clave no pertenece a este registro. */}
+ }return null;
+}
+form.addEventListener('submit',async event=>{
+ event.preventDefault();error.textContent='';submit.disabled=true;
+ try{
+  if(!window.crypto?.subtle){error.textContent='Abre esta página desde una dirección HTTPS.';return;}
+  const recipient=await reveal(normalize(input.value));
+  if(!recipient){error.textContent='Código incorrecto. Revisa los caracteres e inténtalo de nuevo.';return;}
+  input.value='';name.textContent=recipient;entry.hidden=true;result.hidden=false;result.classList.add('reveal');document.getElementById('back').focus();
+ }catch{error.textContent='No pudimos abrir tu sorpresa. Inténtalo nuevamente.';}finally{submit.disabled=false;}
+});
+document.getElementById('back').addEventListener('click',()=>{result.hidden=true;name.textContent='';entry.hidden=false;error.textContent='';input.focus();});
+</script></body></html>
